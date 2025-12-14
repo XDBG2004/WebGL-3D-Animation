@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>CPC354 Assignment 1: CPC TV Ident</title>
+    <!-- Import CSS Styling -->
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Import WebGL Utilities -->
+    <script type="text/javascript" src="Common/webgl-utils.js"></script>
+    <script type="text/javascript" src="Common/initShaders.js"></script>
+    <script type="text/javascript" src="Common/MV.js"></script>
+    <!-- Import Texture Image -->
+    <script type="text/javascript" src="texture-data.js"></script>
+    <!-- Omport JavaScript -->
+    <script type="text/javascript" src="script.js"></script>
+
+    <!-- Define the vertex shader -->
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        // Declare the global variable(s) for draw calls
+		uniform mat4 projectionMatrix;
+		uniform mat4 modelViewMatrix;
+
+        // Declare the input variable(s) to receive per-vertex data from the application
+		attribute vec4 vPosition;
+		attribute vec4 vColor;
+		attribute vec2 vTexCoord;
+
+
+        // Declare the varying variable(s) to pass data to the fragment shader
+		varying vec4 fColor;
+		varying vec2 fTexCoord;
+
+        void main() {
+            gl_Position = projectionMatrix * modelViewMatrix * vPosition;
+            fColor = vColor;
+            fTexCoord = vTexCoord;
+        }
+    </script>
+    <!-- Define the fragment shader -->
+    <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
+        varying vec4 fColor;
+        varying vec2 fTexCoord;
+
+        uniform sampler2D texture;
+        uniform float uUseTexture; // 0.0 = Off, 1.0 = On
+
+        void main() {
+            if (uUseTexture > 0.5) {
+                // Mix texture with color
+                gl_FragColor = fColor * texture2D(texture, fTexCoord);
+            } else {
+                // Just color
+                gl_FragColor = fColor;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>CPC354 TV Ident</h1>
+    <!-- Canvas for the graphic rendering -->
+    <div class="canvas">
+        <canvas id="gl-canvas" width="1280" height="720">
+            Error: Browser does not support WebGL
+        </canvas>
+        <img id="texImage" src="" hidden>
+    </div>
+
+    <div class="state">
+        <div class="state-text" id="state-display">
+            Current State: Original Position/Start
+        </div>
+    </div>
+    
+    <!-- Panel for parameter customization -->
+    <div class="panel">
+        <h2>Control Panel</h2>
+        <!-- Slider for speed adjust -->
+        <div class="slider-container">
+            <label class="slider-title">Speed:</label>
+            
+            <button id="speed-down" class="round-button">-</button>
+            <input type="range" class="slider" id="speed-slider" min="0.5" max="3.0" step="0.1" value="1.0">
+            <button id="speed-up" class="round-button">+</button>
+            <span id="speed-val" class="span">1.0</span>
+        </div>
+        <!-- Slider for thickness/depth adjust -->
+        <div class="slider-container">
+            <label class="slider-title">Thickness:</label>
+            
+            <button id="depth-down" class="round-button">-</button>
+            <input type="range" class="slider" id="depth-slider" min="0.1" max="1.5" step="0.1" value="0.5">
+            <button id="depth-up" class="round-button">+</button>
+            
+            <span id="depth-val" class="span">0.5</span>
+        </div>
+
+        <!-- Dropdown for color theme choice -->
+        <div class="slider-container">
+            <label>Color Theme:</label>
+            <select id="theme-select" class="dropdown">
+                <option value="usm">USM (Purple/Gold)</option>
+                <option value="ocean">Ocean (Blue/Cyan)</option>
+                <option value="fire">Fire (Red/Orange)</option>
+                <option value="custom">Custom</option>
+            </select>
+        </div>
+        <!-- Customize color picker (Hidden at first)-->
+        <div id="custom-colors-box" class="color-box">
+            <div class="slider-container">
+                <label>Front Color:</label>
+                <input type="color" id="frontPicker" class="color-picker" value="#660099">
+            </div>
+            <div class="slider-container">
+                <label>Back Color:</label>
+                <input type="color" id="backPicker" class="color-picker" value="#9900cc">
+            </div>
+            <div class="slider-container">
+                <label>Side Color:</label>
+                <input type="color" id="sidePicker" class="color-picker" value="#ccb300">
+            </div>
+        </div>
+
+        <!-- Image buttons for textures -->
+        <div class="slider-container" style="margin-top:10px;">
+            <label>Texture Mode:</label>
+            <div class="tex-selector">
+                <button id="tex-btn-0" class="tex-box active">OFF</button>
+                
+                <button id="tex-btn-1" class="tex-box"></button>
+                <button id="tex-btn-2" class="tex-box"></button>
+                <button id="tex-btn-3" class="tex-box"></button>
+            </div>
+        </div>
+
+        <!-- Radio buttons for rotation axis -->
+        <div class="axis-container">
+            <label>Rotation Axis:</label>
+            <label style="width:auto; margin-right:10px; margin-left: 12px;">
+                <input type="radio" class="hide-radio" name="axis" value="0" id="axis-x">
+                <label for="axis-x" class="char-btn">X</label>
+            </label>
+            <label style="width:auto; margin-right:10px;">
+                <input type="radio" class="hide-radio" name="axis" value="1" id="axis-y" checked>
+                <label for="axis-y" class="char-btn">Y</label>
+            </label>
+            <label style="width:auto;">
+                <input type="radio" class="hide-radio" name="axis" value="2" id="axis-z">
+                <label for="axis-z" class="char-btn">Z</label>
+            </label>
+        </div>
+
+
+        <!-- Animation control button -->
+        <div style="margin-top:25px;">
+            <!-- Animation start button -->
+            <button id="start-btn" class="start-button">Start Animation (S)</button>
+            <!-- Animation pause/continue button -->
+            <button id="pause-btn" disabled class="pause-button">Pause</button>
+            <!-- Reset setting button -->
+            <button id="reset-btn" class="reset-button">Reset (R)</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the texture images buttons in the UI
+        // textureList is expected to be provided by texture-data.js
+        if (typeof textureList !== 'undefined') {
+        // Note: We use style.backgroundImage because they are <button> tags
+        var btn1 = document.getElementById("tex-btn-1");
+        var btn2 = document.getElementById("tex-btn-2");
+        var btn3 = document.getElementById("tex-btn-3");
+
+        if(btn1) btn1.style.backgroundImage = "url('" + textureList[1] + "')";
+        if(btn2) btn2.style.backgroundImage = "url('" + textureList[2] + "')";
+        if(btn3) btn3.style.backgroundImage = "url('" + textureList[3] + "')";
+    }
+    </script>
+</body>

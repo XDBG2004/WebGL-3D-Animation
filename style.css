@@ -1,0 +1,357 @@
+body { 
+    margin: 0;
+    padding: 0;
+    background-color: #1e1e1e; 
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    text-align: center; 
+    justify-content: center;
+    align-items: center;
+    width: 100%
+}
+/* Main Title */
+h1 {
+    margin: 0;
+    margin-top: 20px;
+    font-size: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 0;
+    letter-spacing: 2px;
+    text-shadow: 0px 0px 5px #ffffff;
+}
+/* Control Panel Title */
+h2 {
+    color: #ea8c00;
+    margin: 0;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 0;
+    letter-spacing: 2px;       /* Adds a cinematic feel */
+    text-shadow: 0px 0px 3px #ff9900; /* Adds depth */
+}
+/* Canvas */
+.canvas {
+    margin-top: 20px; 
+    max-width: 90%; /*Responsive Canvas*/
+}
+canvas {
+    margin-top: 20px; 
+    border: 3px solid #666; 
+    border-radius: 8px;
+    background-color: #000; 
+    height: auto; 
+    margin: 10px;
+    box-shadow: 0 0px 25px 1px #111;
+    width: 100%; /*Responsive Canvas*/
+}
+/* Control Panel*/
+.panel {
+    margin: 0 10px;
+    margin-top: 20px; 
+    margin-bottom: 25px;
+    padding: 20px; 
+    background: #333; 
+    display: inline-block; 
+    border-radius: 10px; 
+    width: 85%; /*Responsive Panel*/
+    max-width: 600px; 
+    height: auto;
+    box-shadow: 0 0px 25px 1px #111;
+}
+label { 
+    display: inline-block; 
+    width: 150px; 
+}
+/* Common Button */
+button {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    border: solid 2px;
+    border-radius: 5px;
+}
+button:disabled, button:disabled:hover {
+    background: #555; 
+    border-color: #666;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* Start Button */
+.start-button {
+    padding: 10px 20px; 
+    background: #3ba13e; 
+    border-color: #2f7130;
+}
+.start-button:hover {
+    background: #4CAF50;
+    border-color: #479848;
+    box-shadow: 0 0px 15px #4CAF50;
+}
+.start-button:active {
+    background: #3ba13e; 
+    border-color: #2f7130;
+}
+/* Pause Button */
+.pause-button {
+    background: #ff9900;
+    border-color: #ce7d04;
+    padding: 10px 0px;
+    width: 80px;
+}
+.pause-button:hover {
+    background: #fda829;
+    border-color: #e88f0b;
+    box-shadow: 0 0px 15px #fda829;
+}
+.pause-button.resume {
+    background: #3ba13e; 
+    border-color: #2f7130;
+}
+.pause-button.resume:hover {
+    background: #4CAF50;
+    border-color: #479848;
+    box-shadow: 0 0px 15px #4CAF50;
+}
+/* Reset Button */
+.reset-button {
+    margin-left:50px;
+    padding: 10px 20px; 
+    background:#d9534f;
+    border-color: #c33b37;
+}
+.reset-button:hover {
+    background:#e56662;
+    border-color: #c84d49;
+    box-shadow: 0 0px 15px #e56662;
+}
+.reset-button:active {
+    background:#d9534f;
+    border-color: #c33b37;
+}
+
+/* Plus and Minus Button for Slider */
+.round-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 600;
+  border-radius: 50%;
+  border: 2px solid #52525b;
+  background: #27272a;
+  color: #e4e4e7;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.round-button:hover {
+    background: #44444b;
+    box-shadow: 0 0px 10px #e4e4e7;
+}
+.round-button:active {
+    background: #27272a;
+}
+
+
+/* Slider */
+.slider-title {
+    width: 90px; 
+    margin-right: 10px;
+}
+.slider-container {
+    margin: 10px 0; 
+    text-align: left;
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 10px;
+}
+.slider {
+    margin: 0 10px; 
+    flex-grow: 1;
+}
+/* Slider Value */
+.span {
+    color: #ea8c00;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-width: 40px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    margin-left: 10px; 
+    width: 30px; 
+    text-shadow: 0px 0px 2px #ff9900;
+}
+
+
+/* Color Theme Selector/Dropdown */
+.dropdown {
+    margin: 5px 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #e4e4e7;
+    background: #27272a;
+    border: 2px solid #3f3f46;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+.dropdown:hover {
+    border-color: #52525b;
+    background: #2d2d30;
+}
+.dropdown:focus {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+.dropdown:disabled, .dropdown:disabled:hover {
+    background: #27272a;
+    border: 2px solid #3f3f46;
+    cursor: not-allowed;
+}
+.color-box {
+    display: none; 
+    border-left: 3px solid #ff9900; 
+    padding-left: 10px; 
+    margin-bottom: 10px;
+}
+/* Color Picker */
+.color-picker {
+    border: none;
+    border-radius: 5px;
+    width: 60px;
+    height: 50px;
+    cursor: pointer;
+}
+.color-picker:disabled, .color-picker:disabled:hover {
+    box-shadow: none;
+    cursor: not-allowed;
+}
+.color-picker:hover {
+    box-shadow: 0 0px 10px #e4e4e7;
+}
+
+/* Texture Buttons */
+.tex-selector {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    margin-left: 12px;
+}
+.tex-box {
+    /* Button Resets */
+    padding: 0;
+    margin: 0;
+    outline: none;
+
+    width: 50px;
+    height: 50px;
+    border: 5px solid;
+    border-color: white;
+    border-radius: 5px;
+    cursor: pointer;
+
+    /* Background Image Setup */
+    background-size: cover;
+    background-position: center;
+    background-color: #222;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: #989898;
+}
+.tex-box:hover {
+    box-shadow: 0 0px 10px #e4e4e7;
+}
+.tex-box.active {
+    border-color: #ff9900; /* Orange Highlight for selected */
+    box-shadow: 0 0 10px #ff9900;
+    color: white;
+}
+.locked {
+    opacity: 0.5;              /* Fade out */
+    pointer-events: none;      /* Physically block mouse clicks */
+    cursor: not-allowed;       /* Show 'stop' cursor */
+    border-color: #3f3f46;
+    box-shadow: none;
+}
+
+
+/* Axis Buttons */
+.axis-container {
+    margin: 25px 0;
+    text-align: left;
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 10px;
+}
+.hide-radio {
+    display: none;
+}
+.char-btn {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: #555;
+    background: white;
+}
+.hide-radio:disabled + .char-btn {
+    opacity: 0.5;              /* Fade out */
+    pointer-events: none;      /* Physically block mouse clicks */
+    cursor: not-allowed;       /* Show 'stop' cursor */
+    border-color: #3f3f46;
+    box-shadow: none;
+}
+.char-btn:hover {
+    border-color: #ff9900; /* Your Green Theme */
+    color: #ff9900;
+    box-shadow: 0 0 10px #ff9900;
+}
+.hide-radio:checked + .char-btn {
+    color: black;
+    background-color: #ff9900;
+    border-color: #d78100;
+    box-shadow: 0 0 10px #ff9900;
+}
+
+/* Animation State Text */
+.state {
+    margin: 0;
+    display: block;
+    padding: 10px 20px; 
+    background: #333; 
+    border-radius: 10px; 
+    width: 85%; /*Responsive Panel*/
+    max-width: 600px; 
+    height: auto;
+    justify-content: center;
+    box-shadow: 0 0px 25px 1px #111;
+}
+.state-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #4CAF50; /* Green color for status */
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #222;
+    border-radius: 5px;
+    text-shadow: 0px 0px 15px #4CAF50; /* Adds depth */
+}
